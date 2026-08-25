@@ -21,7 +21,11 @@
         </div>
     </body>
     <script>
-        document.getElementById("time").innerHTML = moment().tz('America/New_York').format('h:mm A');
-        document.getElementById("day").innerHTML = moment().tz('America/New_York').format('[On a ] dddd');
+        function updateTime() {
+            document.getElementById("time").innerHTML = moment().tz('America/New_York').format('h:mm A');
+            document.getElementById("day").innerHTML = moment().tz('America/New_York').format('[On a ] dddd');
+        }
+        updateTime();
+        setInterval(updateTime, 60000);
     </script>
 </html>

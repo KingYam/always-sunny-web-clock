@@ -22,10 +22,14 @@
     </body>
     <script>
         function updateTime() {
-            document.getElementById("time").innerHTML = moment().tz('America/New_York').format('h:mm A');
+            const now = moment().tz('America/New_York');
+            const isEven = now.seconds() % 2 === 0;
+            const formatStr = isEven ? 'HH:mm:ss' : 'HH mm ss';
+            document.getElementById("time").innerHTML = now.format(formatStr);
+
             document.getElementById("day").innerHTML = moment().tz('America/New_York').format('[On a ] dddd');
         }
         updateTime();
-        setInterval(updateTime, 60000);
+        setInterval(updateTime, 1000);
     </script>
 </html>

@@ -24,7 +24,7 @@
         function updateTime() {
             const now = moment().tz('America/New_York');
             const isEven = now.seconds() % 2 === 0;
-            const formatStr = isEven ? 'HH:mm:ss' : 'HH mm ss';
+            const formatStr = isEven ? 'h:mm A' : 'h mm A';
             document.getElementById("time").innerHTML = now.format(formatStr);
 
             document.getElementById("day").innerHTML = moment().tz('America/New_York').format('[On a ] dddd');
